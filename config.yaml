@@ -1,0 +1,9 @@
+base_model: Qwen/Qwen2.5-0.5B-Instruct
+train_path: data/train.jsonl
+val_path: data/val.jsonl
+output_dir: lora-out
+epochs: 3
+lr: 0.0002
+batch_size: 4
+lora_r: 16
+lora_alpha: 32

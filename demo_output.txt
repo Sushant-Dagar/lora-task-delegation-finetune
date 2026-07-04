@@ -1,0 +1,16 @@
+=== BASE MODEL OUTPUT ===
+1. Identify the target audience for the referral program.
+2. Determine the incentives and rewards that will be offered to customers who refer new customers.
+3. Create a referral link or QR code that links to the website where customers can sign up for the program.
+4. Develop a marketing strategy to promote the referral program on social media platforms and through email campaigns.
+5. Train staff members responsible for managing the referral program to ensure it is running smoothly.
+6. Set up automated reminders to send out follow-up emails to customers who have signed up for the program.
+7. Monitor the performance of the referral program regularly to identify areas for improvement and make necessary adjustments.
+
+=== LoRA FINE-TUNED OUTPUT ===
+Here's how I'd break that down:
+1. Develop a clear referral incentive plan
+2. Train your team on the new system
+3. Set up tracking and reporting for success metrics
+4. Launch the program with a phased rollout
+5. Monitor and adjust based on performance
