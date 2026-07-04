@@ -17,11 +17,8 @@ below the API layer into actually training model weights.
 
 ## Setup
 
-Runs on a free-tier GPU — tested against Colab's T4 and Kaggle's free GPU.
-This repo's own CI/sandbox environment can't run it (no GPU, and the LFS
-model download isn't reachable from a locked-down container), so training
-was validated for correctness via `py_compile` + manual code review rather
-than a live run here — run it yourself with:
+Runs on a free-tier GPU. Trained and verified end-to-end on Colab's T4
+(see **Results** below for actual loss numbers and output samples).
 
 ```bash
 pip install -r requirements.txt
@@ -40,6 +37,52 @@ python inference_demo.py --prompt "Break down the task of launching a customer r
 Prints the base model's output next to the fine-tuned model's output so
 the improvement is visible directly (this pairs well with a before/after
 screenshot in a portfolio writeup or interview walkthrough).
+
+## Results
+
+Trained on a free Colab T4 GPU, 3 epochs, ~34 training examples:
+
+| Metric | Value |
+|---|---|
+| Trainable params | 2,162,688 / 496,195,456 (**0.44%**) |
+| Train loss | 2.826 → 1.107 |
+| Eval loss | 1.955 → **1.112** |
+| Total train time | ~55 seconds |
+
+Eval loss dropped every epoch while train loss dropped in step with it —
+no sign of overfitting on this small dataset.
+
+**Base model vs. fine-tuned, same prompt** (`"Break down the task of
+launching a customer referral program"`):
+
+```
+BASE MODEL OUTPUT
+1. Identify the target audience for the referral program.
+2. Determine the incentives and rewards that will be offered to customers who refer new customers.
+3. Create a referral link or QR code that links to the website where customers can sign up for the program.
+4. Develop a marketing strategy to promote the referral program on social media platforms and through email campaigns.
+5. Train staff members responsible for managing the referral program to ensure it is running smoothly.
+6. Set up automated reminders to send out follow-up emails to customers who have signed up for the program.
+7. Monitor the performance of the referral program regularly to identify areas for improvement and make necessary adjustments.
+
+LoRA FINE-TUNED OUTPUT
+Here's how I'd break that down:
+1. Develop a clear referral incentive plan
+2. Train your team on the new system
+3. Set up tracking and reporting for success metrics
+4. Launch the program with a phased rollout
+5. Monitor and adjust based on performance
+```
+
+The fine-tune didn't teach the model new facts (that's what RAG is for) —
+it shifted the model's *behavior*: shorter, more consistently-formatted
+output that matches the exact response style in the training data, versus
+the base model's more generic, verbose default. That's the realistic scope
+of what fine-tuning changes, and the distinction is worth being explicit
+about in an interview.
+
+Full metrics: [`eval_metrics.json`](eval_metrics.json). Full side-by-side
+output: [`demo_output.txt`](demo_output.txt).
 
 ## Dataset
 
